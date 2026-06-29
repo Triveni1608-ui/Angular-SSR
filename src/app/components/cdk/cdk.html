@@ -1,0 +1,24 @@
+<section class="demo">
+  <header class="demo-header">
+    <h1>CDK Virtual Scrolling Demo</h1>
+    <p>
+      This list renders <strong>{{ totalItems | number }}</strong> users, but only the
+      visible rows are added to the DOM. Scroll to see virtual scrolling in action.
+    </p>
+  </header>
+
+  <cdk-virtual-scroll-viewport [itemSize]="itemSize" class="viewport">
+    <article
+      *cdkVirtualFor="let user of users; trackBy: trackByUserId"
+      class="user-item"
+      [class.user-item--even]="user.id % 2 === 0"
+    >
+      <span class="user-item__avatar">{{ user.name.charAt(5) }}</span>
+      <div class="user-item__details">
+        <span class="user-item__name">{{ user.name }}</span>
+        <span class="user-item__email">{{ user.email }}</span>
+      </div>
+      <span class="user-item__id">#{{ user.id }}</span>
+    </article>
+  </cdk-virtual-scroll-viewport>
+</section>
